@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Estudiantes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Header -->
+    <header class="app-header">
+        <h1>Sistema de Gestión de Estudiantes</h1>
+    </header>
+
+    <main class="main-container">
+        <!-- Formulario -->
+        <section class="glass-card form-panel">
+            <h2><span id="form-title">Nuevo Estudiante</span></h2>
+            <form id="formulario-estudiante" novalidate>
+                <input type="hidden" id="id" name="id">
+
+                <div class="input-group">
+                    <label for="nombre">Nombre <span class="required">*</span></label>
+                    <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="50" placeholder="Ingresa el nombre">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="apellido">Apellido <span class="required">*</span></label>
+                    <input type="text" id="apellido" name="apellido" required minlength="2" maxlength="50" placeholder="Ingresa el apellido">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Edad <span class="required">*</span></label>
+                    <input type="number" id="email" name="email" required min="1" max="150" placeholder="Ingresa la edad">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <span id="btn-text">Guardar Estudiante</span>
+                    </button>
+                    <button type="button" id="btn-cancelar" class="btn btn-secondary" style="display: none;">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Tabla de Estudiantes -->
+        <section class="glass-card table-panel">
+            <div class="table-header">
+                <h2>Lista de Estudiantes</h2>
+                <div id="loading" class="loading" style="display: none;">Cargando...</div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Edad</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-estudiantes">
+                        <!-- Datos cargados dinámicamente -->
+                    </tbody>
+                </table>
+                <div id="empty-state" class="empty-state" style="display: none;">
+                    <p>No hay estudiantes registrados</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
